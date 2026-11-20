@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X, ZoomIn } from "lucide-react";
 
@@ -58,6 +58,15 @@ export const ACCREDITATION_DOCS: DegreeSampleItem[] = [
 
 export default function UnirazakAccreditationGallery() {
   const [selectedImage, setSelectedImage] = useState<DegreeSampleItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedImage]);
 
   return (
     <section aria-label="UniRazak Accreditation Pictures" className="py-12 sm:py-16">

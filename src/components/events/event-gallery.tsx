@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  X,
+  ZoomIn,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { EventPhoto } from "@/data/event-book-images";
 
@@ -11,36 +18,45 @@ type EventGalleryProps = {
 };
 
 export default function EventGallery({ photos }: EventGalleryProps) {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
 
-  const handleClose = useCallback(() => {
-    setSelectedIndex(null);
+  const handleCloseAll = useCallback(() => {
+    setSelectedPhotoIndex(null);
+    setIsGalleryModalOpen(false);
   }, []);
 
-  const handlePrev = useCallback(() => {
-    setSelectedIndex((current) => {
-      if (current === null) return null;
-      return current > 0 ? current - 1 : photos.length - 1;
+  const handlePrevPhoto = useCallback(() => {
+    setSelectedPhotoIndex((curr) => {
+      if (curr === null) return null;
+      return curr > 0 ? curr - 1 : photos.length - 1;
     });
   }, [photos.length]);
 
-  const handleNext = useCallback(() => {
-    setSelectedIndex((current) => {
-      if (current === null) return null;
-      return current < photos.length - 1 ? current + 1 : 0;
+  const handleNextPhoto = useCallback(() => {
+    setSelectedPhotoIndex((curr) => {
+      if (curr === null) return null;
+      return curr < photos.length - 1 ? curr + 1 : 0;
     });
   }, [photos.length]);
 
+  // Keyboard navigation
   useEffect(() => {
-    if (selectedIndex === null) return;
+    if (!isGalleryModalOpen) return;
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        handleClose();
-      } else if (e.key === "ArrowLeft") {
-        handlePrev();
-      } else if (e.key === "ArrowRight") {
-        handleNext();
+        if (selectedPhotoIndex !== null) {
+          setSelectedPhotoIndex(null);
+        } else {
+          handleCloseAll();
+        }
+      } else if (selectedPhotoIndex !== null) {
+        if (e.key === "ArrowLeft") {
+          handlePrevPhoto();
+        } else if (e.key === "ArrowRight") {
+          handleNextPhoto();
+        }
       }
     }
 
@@ -52,150 +68,189 @@ export default function EventGallery({ photos }: EventGalleryProps) {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedIndex, handleClose, handlePrev, handleNext]);
+  }, [isGalleryModalOpen, selectedPhotoIndex, handleCloseAll, handlePrevPhoto, handleNextPhoto]);
 
-  const activePhoto = selectedIndex !== null ? photos[selectedIndex] : null;
+  const activePhoto =
+    selectedPhotoIndex !== null ? photos[selectedPhotoIndex] : null;
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-border pb-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent sm:text-sm">
-              Visual Archive
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-heading sm:text-3xl">
-              Moments &amp; Milestone Memories
-            </h2>
-            <p className="mt-1 text-sm text-body sm:text-base">
-              Explore photo highlights from our ceremonies, diplomatic meetings, and facilitation center events.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <span className="inline-flex items-center rounded-full bg-primary-subtle border border-primary-200 px-3.5 py-1 text-xs font-semibold text-primary">
-              {photos.length} Photographs
-            </span>
-          </div>
-        </div>
-
-        {/* Photos Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6">
-          {photos.map((photo, index) => (
-            <figure
-              key={photo.id}
-              onClick={() => setSelectedIndex(index)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setSelectedIndex(index);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`View photo ${index + 1} of ${photos.length} in full screen`}
-              className={cn(
-                "group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface-alt shadow-xs",
-                "transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-              )}
+    <>
+      {/* Clean Callout Section with View Archive Button (No raw pictures on page) */}
+      <section
+        aria-labelledby="archive-gallery-heading"
+        className="py-12 sm:py-16 bg-surface-alt border-t border-border"
+      >
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 border border-accent/20 px-3.5 py-1 text-xs font-semibold text-accent mb-3">
+            Visual Memories
+          </span>
+          <h2
+            id="archive-gallery-heading"
+            className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-heading"
+          >
+            Complete Photographic Archive
+          </h2>
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-body max-w-2xl mx-auto">
+            Browse our complete collection of {photos.length} historical photographs documenting nationwide facilitation center launches, diplomatic sessions, and academic ceremonies.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsGalleryModalOpen(true)}
+              className="inline-flex items-center gap-2.5 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-surface shadow-md hover:bg-primary-hover active:bg-primary-pressed transition-all hover:scale-102 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-dark/5">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
-                />
-
-                {/* Hover Overlay */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center bg-primary-950/30 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100"
-                >
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-heading shadow">
-                    <ZoomIn className="size-3.5 text-primary" /> View Photo
-                  </span>
-                </div>
-              </div>
-            </figure>
-          ))}
+              <Images className="size-4.5" />
+              <span>View Archive Gallery ({photos.length} Photos)</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Lightbox Modal */}
-      {activePhoto && selectedIndex !== null && (
+      {/* Gallery Modal Dialog */}
+      {isGalleryModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Full view of photo ${selectedIndex + 1}`}
-          onClick={handleClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-md transition-opacity duration-200"
+          aria-label="Event Archive Photo Gallery"
+          onClick={handleCloseAll}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm"
         >
-          {/* Modal Container */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex flex-col items-center justify-center max-h-[94vh] max-w-5xl w-full"
+            className="relative flex flex-col max-h-[92vh] max-w-6xl w-full overflow-hidden rounded-2xl bg-surface shadow-2xl border border-border"
           >
-            {/* Top Bar with Counter & Close */}
-            <div className="flex w-full items-center justify-between pb-3 text-white">
-              <span className="text-xs sm:text-sm font-medium tracking-wide bg-white/10 rounded-full px-3 py-1 backdrop-blur-sm">
-                Photo {selectedIndex + 1} of {photos.length}
-              </span>
+            {/* Modal Top Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-surface shrink-0">
+              <div className="flex items-center gap-3">
+                {selectedPhotoIndex !== null ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPhotoIndex(null)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
+                  >
+                    <ArrowLeft className="size-4" />
+                    <span>Back to Gallery</span>
+                  </button>
+                ) : (
+                  <div>
+                    <h3 className="font-display text-base sm:text-lg font-bold text-heading">
+                      OM International Photo Archive
+                    </h3>
+                    <p className="text-xs text-muted">
+                      {photos.length} Photographs · Click any photo to expand
+                    </p>
+                  </div>
+                )}
+              </div>
 
-              <button
-                type="button"
-                onClick={handleClose}
-                aria-label="Close photo modal"
-                className="rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-white"
-              >
-                <X className="size-5" />
-              </button>
+              <div className="flex items-center gap-3">
+                {selectedPhotoIndex !== null && (
+                  <span className="text-xs font-medium text-muted">
+                    Photo {selectedPhotoIndex + 1} of {photos.length}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={handleCloseAll}
+                  aria-label="Close archive gallery"
+                  className="rounded-full bg-surface-dark/10 p-2 text-heading hover:bg-surface-dark hover:text-white transition-colors"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Main Image Container */}
-            <div className="relative h-[70vh] sm:h-[78vh] w-full overflow-hidden rounded-2xl bg-black/40 border border-white/10 shadow-2xl flex items-center justify-center">
-              <Image
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                fill
-                priority
-                sizes="95vw"
-                className="object-contain"
-              />
+            {/* Modal Content: Grid or Full-Screen Lightbox */}
+            {activePhoto !== null && selectedPhotoIndex !== null ? (
+              /* Single Photo Full View inside Dialog */
+              <div className="relative flex flex-col items-center justify-center p-4 sm:p-6 bg-surface-dark/95 text-white flex-1 min-h-[60vh] max-h-[80vh] overflow-hidden">
+                <div className="relative h-[65vh] w-full flex items-center justify-center">
+                  <Image
+                    src={activePhoto.src}
+                    alt={activePhoto.alt}
+                    fill
+                    priority
+                    sizes="90vw"
+                    className="object-contain"
+                  />
 
-              {/* Prev Button */}
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous photo"
-                className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2.5 sm:p-3 text-white hover:bg-black/90 transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-white"
-              >
-                <ChevronLeft className="size-5 sm:size-6" />
-              </button>
+                  {/* Previous / Next Arrow Controls */}
+                  <button
+                    type="button"
+                    onClick={handlePrevPhoto}
+                    aria-label="Previous photo"
+                    className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2.5 sm:p-3 text-white hover:bg-black/90 transition-all hover:scale-105"
+                  >
+                    <ChevronLeft className="size-5 sm:size-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextPhoto}
+                    aria-label="Next photo"
+                    className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2.5 sm:p-3 text-white hover:bg-black/90 transition-all hover:scale-105"
+                  >
+                    <ChevronRight className="size-5 sm:size-6" />
+                  </button>
+                </div>
 
-              {/* Next Button */}
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next photo"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2.5 sm:p-3 text-white hover:bg-black/90 transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-white"
-              >
-                <ChevronRight className="size-5 sm:size-6" />
-              </button>
-            </div>
-
-            {/* Bottom Keyboard Hint */}
-            <div className="mt-3 flex items-center gap-4 text-xs text-white/60">
-              <span className="hidden sm:inline">Use Arrow keys ← / → to navigate</span>
-              <span className="hidden sm:inline">•</span>
-              <span>Press Esc to close</span>
-            </div>
+                <div className="mt-3 text-center">
+                  <p className="text-xs sm:text-sm font-medium text-white/90">
+                    {activePhoto.alt}
+                  </p>
+                  <p className="text-[11px] text-white/50 mt-1">
+                    Use Arrow keys ← / → to navigate · Esc to return to gallery
+                  </p>
+                </div>
+              </div>
+            ) : (
+              /* Thumbnail Gallery Grid inside Dialog */
+              <div className="overflow-y-auto p-4 sm:p-6 max-h-[78vh]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+                  {photos.map((photo, index) => (
+                    <figure
+                      key={photo.id}
+                      onClick={() => setSelectedPhotoIndex(index)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedPhotoIndex(index);
+                        }
+                      }}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`View photo ${index + 1}`}
+                      className={cn(
+                        "group relative cursor-pointer overflow-hidden rounded-xl border border-border bg-surface-alt shadow-2xs",
+                        "transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md",
+                        "focus-visible:outline-2 focus-visible:outline-primary",
+                      )}
+                    >
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-dark/5">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        >
+                          <span className="inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-heading shadow">
+                            <ZoomIn className="size-3 text-primary" /> View
+                          </span>
+                        </div>
+                      </div>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 }

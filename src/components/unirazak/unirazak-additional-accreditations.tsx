@@ -38,18 +38,6 @@ const MQA_PDF_ATTACHMENTS = [
 
 const AGENCY_PAGES = [
   {
-    title: "MQA (Malaysian Qualifications Agency)",
-    src: "/images/UniRazak Accreditation/agency/MQA.jpg",
-    alt: "UniRazak Malaysian Qualifications Agency (MQA) Accreditation",
-    aspect: "aspect-[16/10]",
-  },
-  {
-    title: "UAE MOHE & Embassy Endorsement",
-    src: "/images/UniRazak Accreditation/agency/UAE MOHE.jpg",
-    alt: "UniRazak UAE Ministry of Higher Education & Embassy Attestation",
-    aspect: "aspect-[4/3]",
-  },
-  {
     title: "Attested Degree Scroll (Page 1) – MOFA & UAE Embassy Stamps",
     src: "/images/UniRazak Accreditation/agency/attested-degree-page-1.png",
     alt: "UniRazak Attested Degree Scroll Page 1 with MOFA & UAE Embassy Malaysia stamps",
@@ -251,7 +239,18 @@ export default function UnirazakAdditionalAccreditations() {
               UniRazak Malaysian Qualification Agency (MQA) and Ministry of Foreign Affairs Malaysia (MOHE) and UAE Embassy attested Degrees Copies
             </h2>
 
-        
+            <div className="mt-4 flex justify-center">
+              <a
+                href="/images/UniRazak Accreditation/agency/UniRazak Attested Degree from MOHE_MQA_MOFA & UAE Embassy Malaysia.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs sm:text-sm font-semibold text-surface shadow-xs hover:bg-primary-hover transition-colors"
+              >
+                <FileText className="size-4" />
+                <span>View Full Attested Degree Document (PDF)</span>
+                <Download className="size-3.5" />
+              </a>
+            </div>
           </div>
 
           {/* Agency Files Grid */}
@@ -305,6 +304,132 @@ export default function UnirazakAdditionalAccreditations() {
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3A. Ministry of Foreign Affairs Malaysia (MOHE) */}
+      <section aria-labelledby="mofa-malaysia-heading" className="py-12 sm:py-16 bg-surface-alt">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
+            <h2
+              id="mofa-malaysia-heading"
+              className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl lg:text-4xl text-balance"
+            >
+              Ministry of Foreign Affairs Malaysia (MOHE)
+            </h2>
+          </div>
+
+          <div className="flex justify-center">
+            <figure
+              onClick={() =>
+                setSelectedImage({
+                  src: "/images/UniRazak Accreditation/agency/MQA.jpg",
+                  alt: "Ministry of Foreign Affairs Malaysia (MOHE) Endorsement",
+                  title: "Ministry of Foreign Affairs Malaysia (MOHE)",
+                })
+              }
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedImage({
+                    src: "/images/UniRazak Accreditation/agency/MQA.jpg",
+                    alt: "Ministry of Foreign Affairs Malaysia (MOHE) Endorsement",
+                    title: "Ministry of Foreign Affairs Malaysia (MOHE)",
+                  });
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label="View Ministry of Foreign Affairs Malaysia (MOHE) document"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface shadow-xs transition-all duration-300 hover:shadow-lg hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary max-w-2xl w-full"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-dark/5">
+                <Image
+                  src="/images/UniRazak Accreditation/agency/MQA.jpg"
+                  alt="Ministry of Foreign Affairs Malaysia (MOHE)"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 700px"
+                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-102"
+                />
+                <div
+                  className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-heading shadow">
+                    <ZoomIn className="size-3.5 text-primary" /> View Document
+                  </span>
+                </div>
+              </div>
+              <figcaption className="p-3 text-center border-t border-border bg-surface">
+                <p className="text-xs sm:text-sm font-semibold text-heading">
+                  Ministry of Foreign Affairs Malaysia (MOHE) Endorsement
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 3B. UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE) */}
+      <section aria-labelledby="uae-embassy-mohe-heading" className="py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
+            <h2
+              id="uae-embassy-mohe-heading"
+              className="font-display text-2xl font-bold tracking-tight text-heading sm:text-3xl lg:text-4xl text-balance"
+            >
+              UAE Embassy Attested Degrees &amp; Ministry of Higher Education (MOHE)
+            </h2>
+          </div>
+
+          <div className="flex justify-center">
+            <figure
+              onClick={() =>
+                setSelectedImage({
+                  src: "/images/UniRazak Accreditation/MOHE.jpg",
+                  alt: "UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE)",
+                  title: "UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE)",
+                })
+              }
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedImage({
+                    src: "/images/UniRazak Accreditation/MOHE.jpg",
+                    alt: "UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE)",
+                    title: "UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE)",
+                  });
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label="View UAE Embassy & MOHE document"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface-alt shadow-xs transition-all duration-300 hover:shadow-lg hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary max-w-xl w-full"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-dark/5">
+                <Image
+                  src="/images/UniRazak Accreditation/MOHE.jpg"
+                  alt="UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE)"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 600px"
+                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-102"
+                />
+                <div
+                  className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-heading shadow">
+                    <ZoomIn className="size-3.5 text-primary" /> View Document
+                  </span>
+                </div>
+              </div>
+              <figcaption className="p-3 text-center border-t border-border bg-surface">
+                <p className="text-xs sm:text-sm font-semibold text-heading">
+                  UAE Embassy &amp; Ministry of Higher Education (MOHE) Attestation
+                </p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

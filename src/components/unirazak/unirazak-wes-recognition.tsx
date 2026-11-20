@@ -39,8 +39,8 @@ const WES_REPORTS: ReportItem[] = [
 ];
 
 const WES_WEBSITE_SCREENSHOTS = [
- 
   {
+    title: "WES Required Documents & University Verification Criteria",
     imageSrc: "/images/UniRazak Accreditation/we_ss.jpeg",
     alt: "WES required documents criteria for UniRazak degrees",
   },

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/shared/page-header";
 import UnirazakWesRecognition from "@/components/unirazak/unirazak-wes-recognition";
 import UnirazakAdditionalAccreditations from "@/components/unirazak/unirazak-additional-accreditations";
-import UnirazakAccreditationGallery from "@/components/unirazak/unirazak-accreditation-gallery";
 
 export const metadata: Metadata = {
   title: "UniRazak Accreditation & Global Recognition | OM International",
@@ -30,7 +29,7 @@ export default function UnirazakAccreditationPage() {
       <UnirazakAdditionalAccreditations />
 
       {/* 3. Existing Content (Pushed below, preserved for CEO review) */}
-      <div className="pt-8 sm:pt-12 bg-surface">
+      {/* <div className="pt-8 sm:pt-12 bg-surface">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="border-b border-border pb-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
@@ -46,7 +45,7 @@ export default function UnirazakAccreditationPage() {
         </div>
 
         <UnirazakAccreditationGallery />
-      </div>
+      </div> */}
     </main>
   );
 }

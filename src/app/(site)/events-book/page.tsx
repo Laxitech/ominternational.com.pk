@@ -5,20 +5,20 @@ import EventGallery from "@/components/events/event-gallery";
 import { EVENT_BOOK_PHOTOS } from "@/data/event-book-images";
 
 export const metadata: Metadata = {
-  title: "OM International Events & Ceremonies | Events Book",
+  title: "OM International Event Gallery | Events Book",
   description:
-    "Explore our nationwide facilitation center inaugurations, diplomatic engagements, and career pathway sessions at OM International.",
+    "Explore our event gallery showcasing collaboration ceremonies, diplomatic meetings, facilitation center inaugurations, and pathway sessions.",
 };
 
 export default function EventsBookPage() {
   return (
     <main className="min-h-full bg-surface">
       <PageHeader
-        title="OM International Events & Ceremonies"
-        subtitle="A visual journey of our nationwide facilitation center inaugurations, diplomatic engagements, and professional career pathway sessions."
+        title="OM International Event Gallery"
+        subtitle="A visual journey of collaboration ceremonies, diplomatic meetings, facilitation center inaugurations, and professional pathway sessions."
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Events Book" },
+          { label: "Event Gallery" },
         ]}
       />
 

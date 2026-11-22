@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Calendar,
   Camera,
   ChevronLeft,
   ChevronRight,
@@ -19,7 +18,8 @@ export type EventItem = {
   badge?: string;
   date?: string;
   title: string;
-  description: string;
+  description?: string;
+  details?: string[];
   images: {
     src: string;
     alt: string;
@@ -28,90 +28,284 @@ export type EventItem = {
 
 export const EVENTS: EventItem[] = [
   {
+    id: "collab-unirazak-kl",
+    title: "OM International Collaboration with Universiti Tun Abdul Razak at UniRazak Main Campus, Jalan Tun Razak, Kuala Lumpur, Malaysia",
+    images: [
+      {
+        src: "/images/events-book/image1.jpeg",
+        alt: "OM International Collaboration with Universiti Tun Abdul Razak at UniRazak Main Campus - Photo 1",
+      },
+      {
+        src: "/images/events-book/image2.jpeg",
+        alt: "OM International Collaboration with Universiti Tun Abdul Razak at UniRazak Main Campus - Photo 2",
+      },
+      {
+        src: "/images/events-book/image3.jpeg",
+        alt: "OM International Collaboration with Universiti Tun Abdul Razak at UniRazak Main Campus - Photo 3",
+      },
+      {
+        src: "/images/events-book/image4.jpeg",
+        alt: "OM International Collaboration with Universiti Tun Abdul Razak at UniRazak Main Campus - Photo 4",
+      },
+      {
+        src: "/images/events-book/image5.jpeg",
+        alt: "OM International Collaboration with Universiti Tun Abdul Razak at UniRazak Main Campus - Photo 5",
+      },
+    ],
+  },
+  {
+    id: "unirazak-ceremony-pk",
+    title: "UniRazak Malaysia Collaboration Ceremony in Pakistan in presence of His Excellency Mr. Mohammad Syafik Firdaus, CFO Dr. Firdaus Jamal and Marketing Head Mr. Asyraf and SKC CEO Mr. Faiz Ahmad",
+    images: [
+      {
+        src: "/images/events-book/image6.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 1",
+      },
+      {
+        src: "/images/events-book/image7.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 2",
+      },
+      {
+        src: "/images/events-book/image8.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 3",
+      },
+      {
+        src: "/images/events-book/image9.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 4",
+      },
+      {
+        src: "/images/events-book/image10.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 5",
+      },
+      {
+        src: "/images/events-book/image11.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 6",
+      },
+      {
+        src: "/images/events-book/image12.jpeg",
+        alt: "UniRazak Malaysia Collaboration Ceremony in Pakistan - Photo 7",
+      },
+    ],
+  },
+  {
+    id: "qa-team-visit",
+    title: "UniRazak Quality and Assurance Team Visit to OM International Pakistan",
+    details: [
+      "Registrar: Aini Juhaida Abu Samah",
+      "Quality Assurance Head: Nur Anisliyana Che Ahmad",
+      "Chief Finance Officer: Dr. Muhammad Firdaus Jamal”",
+      "SKC CEO: Faiz Ahmed",
+      "Education Director SKC: Dr Sarina Harun",
+      "SAT Department Head: Salsabiila Binti Asry",
+    ],
+    images: [
+      {
+        src: "/images/events-book/image13.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 1",
+      },
+      {
+        src: "/images/events-book/image14.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 2",
+      },
+      {
+        src: "/images/events-book/image15.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 3",
+      },
+      {
+        src: "/images/events-book/image16.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 4",
+      },
+      {
+        src: "/images/events-book/image17.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 5",
+      },
+      {
+        src: "/images/events-book/image18.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 6",
+      },
+      {
+        src: "/images/events-book/image19.jpeg",
+        alt: "UniRazak Quality and Assurance Team Visit - Photo 7",
+      },
+    ],
+  },
+  {
+    id: "meeting-ambassador-ikram",
+    title: "Meeting with Malaysian Ambassador Respected Sir Ikram Mohammad Ibrahim",
+    images: [
+      {
+        src: "/images/events-book/image20.jpeg",
+        alt: "Meeting with Malaysian Ambassador Respected Sir Ikram Mohammad Ibrahim",
+      },
+    ],
+  },
+  {
+    id: "meeting-ambassador-azhar",
+    title: "Meeting with Malaysian Ambassador Respected Sir H.E. Dato Mohammad Azhar Mazlan",
+    images: [
+      {
+        src: "/images/events-book/image21.jpeg",
+        alt: "Meeting with Malaysian Ambassador Respected Sir H.E. Dato Mohammad Azhar Mazlan - Photo 1",
+      },
+      {
+        src: "/images/events-book/image22.jpeg",
+        alt: "Meeting with Malaysian Ambassador Respected Sir H.E. Dato Mohammad Azhar Mazlan - Photo 2",
+      },
+      {
+        src: "/images/events-book/image23.jpeg",
+        alt: "Meeting with Malaysian Ambassador Respected Sir H.E. Dato Mohammad Azhar Mazlan - Photo 3",
+      },
+    ],
+  },
+  {
+    id: "consulate-meeting-karachi",
+    title: "Meeting at the Consulate General with Mr. Khairul Nazran Abd Rahman (Malaysian Consul General) Karachi",
+    images: [
+      {
+        src: "/images/events-book/image24.jpeg",
+        alt: "Meeting at the Consulate General with Mr. Khairul Nazran Abd Rahman Karachi - Photo 1",
+      },
+      {
+        src: "/images/events-book/image25.jpeg",
+        alt: "Meeting at the Consulate General with Mr. Khairul Nazran Abd Rahman Karachi - Photo 2",
+      },
+    ],
+  },
+  {
     id: "karachi-ceremony",
-    badge: "Inauguration Ceremony",
-    date: "27-07-2019",
-    title: "Opening Ceremony of OM International Karachi Facilitation Center (27-07-19)",
-    description:
-      "The Malaysian Consul General in Karachi, Mr. Khairul Nazran Abd Rahman, and Prof. Dr. Omar Masood jointly inaugurated the OM International Facilitation Centre in Karachi. The Consul General congratulated Prof. Dr. Omar Masood and his team for their valuable efforts in promoting high-quality Malaysian higher education across Pakistan through the establishment of facilitation centres nationwide.",
+    title: "Opening Ceremony of OM International Karachi Facilitation Center in presence of Malaysian Consul General in Karachi, Mr. Khairul Nazran Abd Rahman",
     images: [
       {
-        src: "/images/eventbook-section1/Picture1.png",
-        alt: "Inauguration ribbon cutting at OM International Karachi Facilitation Center",
+        src: "/images/events-book/image26.jpeg",
+        alt: "Opening Ceremony of OM International Karachi Facilitation Center - Photo 1",
       },
       {
-        src: "/images/eventbook-section1/Picture2.png",
-        alt: "Malaysian Consul General Mr. Khairul Nazran Abd Rahman and Prof. Dr. Omar Masood during ceremony",
+        src: "/images/events-book/image27.jpeg",
+        alt: "Opening Ceremony of OM International Karachi Facilitation Center - Photo 2",
       },
       {
-        src: "/images/eventbook-section1/Picture3.png",
-        alt: "Dignitaries and guests at OM International Karachi Facilitation Center opening",
-      },
-      {
-        src: "/images/eventbook-section1/Picture4.png",
-        alt: "Group photograph marking the inauguration of the Karachi Facilitation Centre",
+        src: "/images/events-book/image28.jpeg",
+        alt: "Opening Ceremony of OM International Karachi Facilitation Center - Photo 3",
       },
     ],
   },
   {
-    id: "icmap-session",
-    badge: "Professional Engagement",
-    date: "27-07-2019",
-    title: "OM International Career Pathway Session with ICMAP (27-7-2019)",
-    description:
-      "OM International Team conducted career pathway session with Institute of Cost and Management Accountants of Pakistan (ICMAP) qualified members in Karachi on July 27, 2019.",
+    id: "rawalpindi-ceremony",
+    title: "Opening Ceremony of Rawalpindi Facilitation Center",
     images: [
       {
-        src: "/images/eventbook-section2/Picture5.png",
-        alt: "OM International career pathway briefing with ICMAP qualified members in Karachi",
+        src: "/images/events-book/image29.jpeg",
+        alt: "Opening Ceremony of Rawalpindi Facilitation Center - Photo 1",
       },
       {
-        src: "/images/eventbook-section2/Picture6.png",
-        alt: "Presentation and discussion during ICMAP career pathway session",
+        src: "/images/events-book/image30.jpeg",
+        alt: "Opening Ceremony of Rawalpindi Facilitation Center - Photo 2",
       },
       {
-        src: "/images/eventbook-section2/Picture7.png",
-        alt: "Participants and delegates at OM International ICMAP career pathway session",
-      },
-    ],
-  },
-  {
-    id: "consulate-meeting",
-    badge: "Diplomatic Milestone",
-    date: "26-07-2019",
-    title: "Meeting at the Consulate General of Malaysia, Karachi (26 July 2019)",
-    description:
-      "OM International CEO, Prof. Dr. Omar Masood, along with his team, met with Mr. Khairul Nazran Abd Rahman, Malaysian Consul General, at the Consulate General of Malaysia in Karachi.",
-    images: [
-      {
-        src: "/images/eventbook-section3/Picture8.png",
-        alt: "Prof. Dr. Omar Masood meeting with Malaysian Consul General Mr. Khairul Nazran Abd Rahman at Consulate General of Malaysia, Karachi",
+        src: "/images/events-book/image31.jpeg",
+        alt: "Opening Ceremony of Rawalpindi Facilitation Center - Photo 3",
       },
       {
-        src: "/images/eventbook-section3/Picture9.png",
-        alt: "Delegation meeting at the Consulate General of Malaysia in Karachi",
+        src: "/images/events-book/image32.jpeg",
+        alt: "Opening Ceremony of Rawalpindi Facilitation Center - Photo 4",
       },
     ],
   },
   {
     id: "lahore-ceremony",
-    badge: "Inauguration Ceremony",
-    date: "22-06-2019",
-    title: "Opening Ceremony of Lahore Facilitation Centre (22 June 2019)",
-    description:
-      "Prof. Dr. Omar Masood, Director of OM International, inaugurated the Lahore Facilitation Centre, strengthening OM International’s commitment to bringing quality international education to students' doorsteps across Pakistan.",
+    title: "Opening Ceremony of Lahore Facilitation Center",
     images: [
       {
-        src: "/images/eventbook-section4/Picture10.png",
-        alt: "Ribbon cutting and inauguration of Lahore Facilitation Centre by Prof. Dr. Omar Masood",
+        src: "/images/events-book/image33.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 1",
       },
       {
-        src: "/images/eventbook-section4/Picture11.png",
-        alt: "Official plaque and ceremony at OM International Lahore Facilitation Centre",
+        src: "/images/events-book/image34.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 2",
       },
       {
-        src: "/images/eventbook-section4/Picture12.png",
-        alt: "Attendees, academic guests, and staff at the Lahore Facilitation Centre opening ceremony",
+        src: "/images/events-book/image35.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 3",
+      },
+      {
+        src: "/images/events-book/image36.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 4",
+      },
+      {
+        src: "/images/events-book/image37.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 5",
+      },
+      {
+        src: "/images/events-book/image38.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 6",
+      },
+      {
+        src: "/images/events-book/image39.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 7",
+      },
+      {
+        src: "/images/events-book/image40.jpeg",
+        alt: "Opening Ceremony of Lahore Facilitation Center - Photo 8",
+      },
+    ],
+  },
+  {
+    id: "icmap-session",
+    title: "OM International Career Pathway Session with ICMAP",
+    images: [
+      {
+        src: "/images/events-book/image41.jpeg",
+        alt: "OM International Career Pathway Session with ICMAP - Photo 1",
+      },
+      {
+        src: "/images/events-book/image42.jpeg",
+        alt: "OM International Career Pathway Session with ICMAP - Photo 2",
+      },
+      {
+        src: "/images/events-book/image43.jpeg",
+        alt: "OM International Career Pathway Session with ICMAP - Photo 3",
+      },
+    ],
+  },
+  {
+    id: "news-mou-ceremonies",
+    title: "News and Updates about OM International MOU Signing Ceremonies in Pakistan",
+    images: [
+      {
+        src: "/images/events-book/image44.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 1",
+      },
+      {
+        src: "/images/events-book/image45.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 2",
+      },
+      {
+        src: "/images/events-book/image46.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 3",
+      },
+      {
+        src: "/images/events-book/image47.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 4",
+      },
+      {
+        src: "/images/events-book/image48.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 5",
+      },
+      {
+        src: "/images/events-book/image49.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 6",
+      },
+      {
+        src: "/images/events-book/image50.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 7",
+      },
+      {
+        src: "/images/events-book/image51.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 8",
+      },
+      {
+        src: "/images/events-book/image52.jpeg",
+        alt: "News and Updates about OM International MOU Signing Ceremonies - Photo 9",
       },
     ],
   },
@@ -135,13 +329,12 @@ function EventCard({ event, onOpenModal }: EventCardProps) {
     setActiveSlide((curr) => (curr < event.images.length - 1 ? curr + 1 : 0));
   };
 
-
   return (
     <div className="flex flex-col justify-between rounded-3xl border border-border bg-surface shadow-xs transition-all duration-300 hover:border-primary/40 hover:shadow-lg overflow-hidden group">
       <div>
         {/* Compact Card Slider Box */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-dark/5">
-          {/* Horizontal Slide Track (like homepage carousel) */}
+          {/* Horizontal Slide Track */}
           <div
             className="flex h-full w-full transition-transform duration-500 ease-out"
             style={{ transform: `translateX(-${activeSlide * 100}%)` }}
@@ -167,7 +360,7 @@ function EventCard({ event, onOpenModal }: EventCardProps) {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-102"
-                  priority={event.id === "karachi-ceremony" && idx === 0}
+                  priority={idx === 0 && event.id === "collab-unirazak-kl"}
                 />
                 {/* Hover overlay hint */}
                 <div
@@ -249,20 +442,31 @@ function EventCard({ event, onOpenModal }: EventCardProps) {
 
         {/* Text Details */}
         <div className="p-6 sm:p-8">
-          {event.date && (
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-accent mb-2">
-              <Calendar className="size-3.5" />
-              <span>{event.date}</span>
-            </div>
-          )}
-
-          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-heading leading-snug">
+          <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-heading leading-snug">
             {event.title}
           </h3>
 
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-body">
-            {event.description}
-          </p>
+          {event.description && (
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-body">
+              {event.description}
+            </p>
+          )}
+
+          {event.details && event.details.length > 0 && (
+            <div className="mt-4 rounded-2xl bg-surface-alt/70 p-4 sm:p-5 border border-border/70">
+              <p className="text-xs font-bold uppercase tracking-wider text-heading mb-2.5">
+                UniRazak Team Members
+              </p>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-body">
+                {event.details.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-primary font-bold">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -335,24 +539,21 @@ export default function EventBookSections({
         {showMainHeader && (
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent sm:text-sm">
-              Milestones &amp; Engagements
+              Event Gallery
             </p>
             <h2
               id="events-book-heading"
               className="mt-3 text-balance font-display text-[clamp(2rem,5vw,3.25rem)] font-extrabold tracking-tight text-heading leading-[1.1]"
             >
-              OM International Events &amp; Ceremonies
+              OM International Event gallery
             </h2>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-body">
-              A visual journey of our nationwide facilitation center inaugurations, diplomatic engagements, and professional career pathway sessions.
-            </p>
             {showViewAllCta && (
               <div className="mt-6 flex justify-center">
                 <Link
                   href="/events-book"
                   className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary-subtle px-5 py-2.5 text-xs font-semibold text-primary hover:bg-primary hover:text-surface transition-all"
                 >
-                  <span>View Full Events Book &amp; Photo Gallery</span>
+                  <span>View Full Event Gallery</span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>
@@ -396,9 +597,9 @@ export default function EventBookSections({
           >
             {/* Top Bar with Title and Close */}
             <div className="flex items-center justify-between pb-3 border-b border-border mb-3">
-              <div>
+              <div className="pr-4">
                 <p className="text-xs font-semibold text-accent uppercase tracking-wider">
-                  {modalState.event.badge} · Photo {modalState.photoIndex + 1} of{" "}
+                  Photo {modalState.photoIndex + 1} of{" "}
                   {modalState.event.images.length}
                 </p>
                 <h4 className="text-sm sm:text-base font-bold text-heading truncate max-w-xl">
@@ -409,7 +610,7 @@ export default function EventBookSections({
                 type="button"
                 onClick={handleCloseModal}
                 aria-label="Close modal"
-                className="rounded-full bg-surface-dark/10 p-2 text-heading hover:bg-surface-dark hover:text-white transition-colors"
+                className="shrink-0 rounded-full bg-surface-dark/10 p-2 text-heading hover:bg-surface-dark hover:text-white transition-colors"
               >
                 <X className="size-5" />
               </button>

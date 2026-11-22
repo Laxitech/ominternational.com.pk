@@ -309,7 +309,7 @@ export default function UnirazakAdditionalAccreditations() {
       </section>
 
       {/* 3A. Ministry of Foreign Affairs Malaysia (MOHE) */}
-      <section aria-labelledby="mofa-malaysia-heading" className="py-12 sm:py-16 bg-surface-alt">
+      {/* <section aria-labelledby="mofa-malaysia-heading" className="py-12 sm:py-16 bg-surface-alt">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
             <h2
@@ -369,7 +369,7 @@ export default function UnirazakAdditionalAccreditations() {
             </figure>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 3B. UAE Embassy Attested Degrees & Ministry of Higher Education (MOHE) */}
       <section aria-labelledby="uae-embassy-mohe-heading" className="py-12 sm:py-16">

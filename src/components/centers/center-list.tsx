@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export default function CenterList({ centers }: { centers: Center[] }) {
   return (
     <section
-      aria-labelledby="centers-list-heading"
+      aria-label="Facilitation Centres Directory"
       className="relative isolate overflow-hidden bg-surface py-12 sm:py-16 lg:py-24"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

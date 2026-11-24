@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import PageHeader from "@/components/shared/page-header";
 import CenterList from "@/components/centers/center-list";
 import { centers } from "@/data/centers";
 import { cn } from "@/lib/utils";
@@ -18,19 +19,15 @@ export const metadata: Metadata = {
 export default function CentersPage() {
   return (
     <main className="min-h-full bg-surface">
-      {/* 1. Page heading */}
-      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
-        <h1
-          id="centers-list-heading"
-          className={cn(
-            "text-balance font-display",
-            "text-[clamp(2rem,6vw,3.5rem)] leading-[1.1]",
-            "font-semibold tracking-tight text-heading",
-          )}
-        >
-          OM Facilitation Centres
-        </h1>
-      </div>
+      {/* 1. Page Header */}
+      <PageHeader
+        title="OM Facilitation Centres"
+        subtitle="Connect with our advisors across Pakistan and internationally for personalized guidance on programmes, eligibility, and admissions."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Facilitation Centres" },
+        ]}
+      />
 
       {/* 2. Centers list */}
       <CenterList centers={centers} />

@@ -5,6 +5,7 @@ import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import ScrollToTop from "@/components/layout/scroll-to-top";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 const roboto = localFont({
   variable: "--font-roboto",
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${roboto.variable} ${geistMono.variable} h-full scroll-pt-20 scroll-smooth antialiased motion-reduce:scroll-auto`}
     >
       <body className={`${roboto.className} min-h-full flex flex-col font-sans`}>
+        <Analytics />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary focus:outline-2 focus:outline-offset-2 focus:outline-focus-ring"
